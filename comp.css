@@ -1,0 +1,189 @@
+
+table {
+            border: 1px solid black;
+            border-radius: 5px;
+            border-collapse: collapse;
+            margin: 30px;
+        }
+        tr, td {
+            border: 1px solid red;
+            padding: 5px;
+            background-color: hsl(0, 59%, 81%);
+            line-height: 28px;
+            letter-spacing: 0.3px;
+        }
+        th {
+            background-color: hsl(240, 100%, 70%);
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+        }
+        p {
+            text-align: center;
+            color: hsl(350, 100%, 58%);
+        }
+        .baby {
+            background-image: url('photos/image-3.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 300px;
+            padding: 30px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            min-height: 50vh;
+            background-image: url('photos/image-1.jpg');
+            background-position: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+            border-radius: 10px;
+        }
+        .container input {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background-color: hsl(120, 100%, 60%);
+            box-shadow: 2px 3px 2px 1px blue;
+            color: black;
+        }
+        form {
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-radius: 10px;
+        }
+        textarea {
+            border-radius: 5px;
+            box-shadow: 2px 3px 1px 2px pink;
+        }
+        button {
+            background-color: hsl(240, 100%, 70%);
+            padding: 4px;
+            border-radius: 50%;
+        }
+        body {
+            background: radial-gradient(circle, green, yellow, pink, white);
+        }
+        #displayStudy {
+            background-color: whitesmoke;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 2fr));
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        #displayStudy button {
+            background-color: yellow;
+            border-radius: 50%;
+            padding: 3px;
+            width: 45px;
+            height: 40px;
+        }
+        .music-player {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: Arial, sans-serif;
+        }
+        .music-player button {
+            padding: 5px 10px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .checkNow {
+            height: 20px;
+        }
+
+        /* ========== ADDITIONS FOR PHONE / MEDIA SENSITIVITY ========== */
+        /* 1. Make table scroll horizontally on small screens */
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        /* 2. Media query for phones and tablets (max-width: 768px) */
+        @media (max-width: 768px) {
+            /* Reduce table margin and font size */
+            table {
+                margin: 15px;
+                font-size: 14px;
+                width: 100%;
+            }
+            tr, td, th {
+                padding: 8px 4px;
+                line-height: 1.4;
+                letter-spacing: normal;
+            }
+
+            /* Smaller hero section (.baby) */
+            .baby {
+                height: 200px;
+                padding: 15px;
+            }
+
+            /* Convert the flex container to column (stack form + background) */
+            .container {
+                flex-direction: column;
+                min-height: auto;
+                background-size: cover;
+                margin: 10px;
+                padding: 20px;
+            }
+
+            /* Force #displayStudy to single column on phones */
+            #displayStudy {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            /* Make form elements full width and touch-friendly */
+            form {
+                width: 90%;
+                margin: 10px auto;
+            }
+            input, textarea, button {
+                font-size: 16px;   /* prevents zoom on focus in iOS */
+                padding: 12px;
+            }
+            button {
+                border-radius: 30px;
+                min-width: 60px;
+                width: auto;
+            }
+            /* Music player buttons – better tap area */
+            .music-player button {
+                margin-bottom: 8px;
+                padding: 8px 16px;
+                display: inline-block;
+            }
+            /* Headings */
+            h1 {
+                font-size: 1.8rem;
+                margin: 10px;
+            }
+            p {
+                font-size: 0.9rem;
+                padding: 0 10px;
+            }
+            /* Optional: improve grid items inside #displayStudy */
+            #displayStudy > * {
+                margin: 5px;
+            }
+        }
+
+        /* Extra small devices (<=480px) – fine tune spacing */
+        @media (max-width: 480px) {
+            .baby {
+                height: 150px;
+            }
+            .container input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
